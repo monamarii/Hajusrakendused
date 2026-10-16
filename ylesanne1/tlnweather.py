@@ -2,9 +2,9 @@ import json #### read/write the cache file as JSON
 from datetime import datetime, timedelta, timezone #### for handling date and time
 from email.utils import parsedate_to_datetime #### converts HTTP date string to datetime object
 from pathlib import Path #### for handling file paths
-from zoneinfo import ZoneInfo #### for handling timezones
+from zoneinfo import ZoneInfo #### for handling timezones(uues arvutis cmd pip install tzdata)
 
-import requests #### third party library for making HTTP requests
+import requests #### third party library for making HTTP requests(uues arvutis cmd pip install requests)
 
 ### Configuration ###
 URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact" #### API endpoint for weather forecast
@@ -12,6 +12,8 @@ HEADERS = {"User-Agent": "TlnWeatherApp/0.1 mona-marii.kokk@techno.ee"} #### Use
 PARAMS = {"lat": 59.437, "lon": 24.7536} #### Location Tallinn, Estonia(max 4 decimals)
 CACHE_FILE = Path("cache.json") #### Cache file to store the forecast data and its expiration time
 LOCAL_TZ = ZoneInfo("Europe/Tallinn") #### Choose a timezone which to show times in
+#### TIMESERIES = 5 #### Number of hours to display in the forecast
+#### PROPERTIES = ["air_temperature", "humidity", "wind_speed", "wind_from_direction", "feels_like_temperature", "symbol_code"] #### List of properties to display in the forecast
 
 #### Return forecast data from cache if still fresh, otherwise fetch form API and update cache ###
 def fetch_forecast():
@@ -38,11 +40,11 @@ def fetch_forecast():
 
     return data
 
-#### Print date, time and temperature for current and for rest of the hours of the day ###
+#### Print date, time and temperature for current and for rest of the hours of the day ### LISA TULEVIKUS JUURDE HUMIDITY, FEELS LIKE JA WEATHER STATUS(WINDY SUNNY ETC)
 def print_forecast(data):
     now = datetime.now(tz=LOCAL_TZ) #### get current date and time in the local timezone
     current_hour = now.replace(minute=0, second=0, microsecond=0) #### round down to the start of the current hour
-    for entry in data["properties"]["timeseries"]: #### iterate over the forecast entries in the data
+    for entry in data["properties"]["timeseries"]: #### iterate over the forecast entries in the data - [:TIMESERIES] for special amount of hours
         utc_time = datetime.fromisoformat(entry["time"].replace("Z", "+00:00")) #### convert the forecast time from ISO format to a datetime object in UTC
         local_time = utc_time.astimezone(LOCAL_TZ) #### convert the forecast time to the local timezone
 
