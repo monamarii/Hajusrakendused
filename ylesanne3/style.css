@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Jacquard+24&family=Pirata+One&display=swap');
+
+body {
+  background-color: rgb(205, 201, 221);
+  font-family: 'Pirata One', cursive;
+  font-size: 18px;
+  text-align: center;
+  color: rgb(175, 148, 218);
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+  font-family: 'Jacquard 24', cursive;
+  color:rgb(175, 148, 218);
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(208, 241, 208, 0.993);
+}
+
+#login-panel h2,
+#register-panel h2 {
+  color: rgb(175, 148, 218);
+}
+
+#login-form,
+#register-form {
+  display: grid;
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+#login-form .ant-btn,
+#register-form .ant-btn {
+  justify-self: center;
+  margin-top: 8px;
+}
+
+.auth-switch {
+  margin-top: 12px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: rgb(173, 150, 201);
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-switch:hover {
+  background: none;
+  color: rgb(175, 148, 218);
+  box-shadow: none;
+}
+
+.api-message {
+  color: #a61d24;
+  margin: 12px 0;
+}
+
+.ant-list {
+  background-color: rgb(212, 223, 208);
+  border: 3px solid rgb(223, 217, 233);
+  border-radius: 6px;
+  padding: 4px;
+  margin: 20px auto;
+}
+.ant-btn {
+  background-color: rgb(175, 148, 218);
+  color: rgb(228, 222, 238);
+  box-shadow: 0 4px 10px rgba(208, 241, 208, 0.993);
+  border: none;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 18px;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+.ant-btn:focus {
+  background-color: rgb(175, 148, 218);
+  color: rgb(255, 255, 255);
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(208, 241, 208, 0.993);
+}
+
+.ant-btn::after {
+  background-color: rgb(175, 148, 218);
+  color: rgb(255, 255, 255);
+}
+.ant-btn:hover {
+  background-color: rgb(69, 49, 95);
+  color: rgb(255, 255, 255);
+  box-shadow: 0 4px 10px rgba(89, 32, 180, 0.2);
+}
+
+.ant-btn:active {
+  background-color: rgb(69, 49, 95);
+  color: rgb(255, 255, 255);
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(89, 32, 180, 0.2);
+}
+
+.ant-list-item {
+  background-color: rgb(212, 223, 208);
+  border: none;
+  border-radius: 6px;
+}
+
+.ant-space-item {
+  margin-right: 5px;
+}
+
+.ant-list-item .ant-space {
+  flex: 1;
+  min-width: 0;
+}
+
+.ant-list-item .ant-space-item:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.ant-input:hover {
+  background-color: rgb(210, 201, 223);
+  border: none;
+  color: rgb(255, 255, 255);
+  box-shadow: 0 4px 10px rgba(89, 32, 180, 0.2);
+}
+
+.ant-input {
+  border: none;
+  background-color: rgb(235, 245, 231);
+  color: rgb(185, 152, 228);
+  border-radius: 6px;
+  padding: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  font-size: 16px;
+  text-transform: lowercase;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.ant-checkbox-inner {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(184, 163, 218);
+    background-color: rgb(235, 245, 231);
+}
+
+.ant-checkbox:not(.ant-checkbox-checked):hover .ant-checkbox-inner {
+    background-color: rgb(210, 201, 223);
+    border-color: rgb(175, 148, 218);
+}
+
+.ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
+    background-color: rgb(175, 148, 218);
+    border-color: rgb(175, 148, 218);
+}
+
+.ant-checkbox.ant-checkbox-checked:hover .ant-checkbox-inner {
+    background-color: rgb(175, 148, 218);
+    border-color: rgb(175, 148, 218);
+}
+
+.ant-checkbox .ant-checkbox-input:focus + .ant-checkbox-inner {
+    border-color: rgb(175, 148, 218);
+}
+
+.ant-checkbox::after {
+    border: none;
+}
+
+button {
+  background-color: rgb(175, 148, 218);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: rgb(69, 49, 95);
+  color: rgb(255, 255, 255);
+  box-shadow: 0 4px 10px rgba(89, 32, 180, 0.2);
+}
+
+li.ant-list-item[data-template] {
+  display: none;
+}
